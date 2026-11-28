@@ -16,7 +16,7 @@ SECRET_KEY = os.environ.get(
     "fallback-key-for-local-dev-only"
 )
 
-DEBUG = os.environ.get("DEBUG", "True") == "True"
+DEBUG = True
 
 ALLOWED_HOSTS = os.environ.get(
     "ALLOWED_HOSTS",
