@@ -1,9 +1,11 @@
-from django.db import connection
+from django.contrib.auth.models import User
+from django.http import JsonResponse
 
 
 def search_users(request):
   username = request.GET.get('q', '')
-  with connection.cursor() as cursor:
-    # Vulnerable: direct string interpolation into SQL query
-    cursor.execute(f"SELECT * FROM auth_user WHERE username = '{username}'")
-    rows = cursor.fetchall()
+  # Secure: ORM parameterizes the input automatically
+  users = User.objects.filter(username=username).values(
+      'id', 'username', 'email'
+  )
+  return JsonResponse(list(users), safe=False)
