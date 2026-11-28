@@ -10,24 +10,15 @@ def home(request):
 
 
 def about(request):
-    return HttpResponse("""
-    <h1>About</h1>
-    <p>About page.</p>
-    """)
+    return HttpResponse("About Page")
 
 
 def services(request):
-    return HttpResponse("""
-    <h1>Services</h1>
-    <p>Services page.</p>
-    """)
+    return HttpResponse("Services Page")
 
 
 def contact(request):
-    return HttpResponse("""
-    <h1>Contact</h1>
-    <p>Contact page.</p>
-    """)
+    return HttpResponse("Contact Page")
 
 
 def search_users(request):
