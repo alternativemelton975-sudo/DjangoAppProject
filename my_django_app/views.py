@@ -1,20 +1,9 @@
-from django.shortcuts import render
-from django.http import HttpResponse
+from django.db import connection
 
-# Create your views here.
 
-def home(request):
-    """Home page view for the my_django_app"""
-    return render(request, 'my_django_app/home.html')
-
-def about(request):
-    """About page view"""
-    return render(request, 'my_django_app/about.html')
-
-def services(request):
-    """Services page view"""
-    return render(request, 'my_django_app/services.html')
-
-def contact(request):
-    """Contact page view"""
-    return render(request, 'my_django_app/contact.html')
+def search_users(request):
+  username = request.GET.get('q', '')
+  with connection.cursor() as cursor:
+    # Vulnerable: direct string interpolation into SQL query
+    cursor.execute(f"SELECT * FROM auth_user WHERE username = '{username}'")
+    rows = cursor.fetchall()
