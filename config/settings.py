@@ -1,25 +1,32 @@
 import os
 from pathlib import Path
 
-# Base directory
+# -----------------------------------------------------------------------------
+# Base Directory
+# -----------------------------------------------------------------------------
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# -----------------------------------------------------------------------------
 # Security
+# -----------------------------------------------------------------------------
+
 SECRET_KEY = os.environ.get(
     "SECRET_KEY",
     "fallback-key-for-local-dev-only"
 )
 
-# Set DEBUG=True temporarily while troubleshooting
 DEBUG = os.environ.get("DEBUG", "True") == "True"
 
-# Allow Render, Azure, and local testing
 ALLOWED_HOSTS = os.environ.get(
     "ALLOWED_HOSTS",
     "*"
 ).split(",")
 
-# Installed applications
+# -----------------------------------------------------------------------------
+# Applications
+# -----------------------------------------------------------------------------
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -30,7 +37,10 @@ INSTALLED_APPS = [
     "my_django_app",
 ]
 
+# -----------------------------------------------------------------------------
 # Middleware
+# -----------------------------------------------------------------------------
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
@@ -41,6 +51,10 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
+
+# -----------------------------------------------------------------------------
+# URLs / Templates
+# -----------------------------------------------------------------------------
 
 ROOT_URLCONF = "config.urls"
 
@@ -62,7 +76,10 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 
+# -----------------------------------------------------------------------------
 # Database
+# -----------------------------------------------------------------------------
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
@@ -70,7 +87,10 @@ DATABASES = {
     }
 }
 
-# Password validation
+# -----------------------------------------------------------------------------
+# Password Validation
+# -----------------------------------------------------------------------------
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
@@ -86,19 +106,38 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+# -----------------------------------------------------------------------------
 # Internationalization
+# -----------------------------------------------------------------------------
+
 LANGUAGE_CODE = "en-us"
 TIME_ZONE = "UTC"
+
 USE_I18N = True
 USE_TZ = True
 
-# Static files
+# -----------------------------------------------------------------------------
+# Static Files
+# -----------------------------------------------------------------------------
+
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-# Security settings for production
+# -----------------------------------------------------------------------------
+# WhiteNoise
+# -----------------------------------------------------------------------------
+
+STATICFILES_STORAGE = (
+    "whitenoise.storage.CompressedManifestStaticFilesStorage"
+)
+
+# -----------------------------------------------------------------------------
+# Security Headers
+# -----------------------------------------------------------------------------
+
 if not DEBUG:
     SECURE_SSL_REDIRECT = True
+
     SECURE_PROXY_SSL_HEADER = (
         "HTTP_X_FORWARDED_PROTO",
         "https",
@@ -109,13 +148,13 @@ if not DEBUG:
     SECURE_HSTS_PRELOAD = True
 
     SESSION_COOKIE_SECURE = True
-    SESSION_COOKIE_HTTPONLY = True
-
     CSRF_COOKIE_SECURE = True
-    CSRF_COOKIE_HTTPONLY = True
 
     SECURE_CONTENT_TYPE_NOSNIFF = True
-
     X_FRAME_OPTIONS = "DENY"
+
+# -----------------------------------------------------------------------------
+# Django 6 Default
+# -----------------------------------------------------------------------------
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
