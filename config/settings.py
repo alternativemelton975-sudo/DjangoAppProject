@@ -21,14 +21,17 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
 # Pull secret key from environment (generate a brand new one for production!)
-SECRET_KEY = os.environ.get('SECRET_KEY', 'fallback-key-for-local-dev-only')
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'fallback-key-for-local-dev-only'
+)
 
-# Default to False unless explicitly enabled in your local environment
-DEBUG = os.environ.get('DEBUG', 'False') == 'True'
+DEBUG = False
 
-# Restrict to your actual domain(s) or localhost
-ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+ALLOWED_HOSTS = ["*"]
 
+STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Application definition
 
