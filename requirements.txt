@@ -1,6 +1,8 @@
-Django
-gunicorn
+django
 whitenoise
-psycopg2-binary
-dj-database-url
-python-dotenv
+numpy
+pandas
+scipy
+cryptography
+opencv-python
+torch
