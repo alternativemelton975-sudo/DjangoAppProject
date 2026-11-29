@@ -1,170 +1,37 @@
-{% extends 'my_django_app/base.html' %}
+{% extends "my_django_app/base.html" %}
 
-{% block title %}About - My Django App{% endblock %}
+{% block title %}About{% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="hero-section">
-    <div class="container-lg">
-        <h1 class="display-3 fw-bold mb-3">About Our Application</h1>
-        <p class="lead">Learn more about what makes our Django app special and powerful</p>
-    </div>
-</section>
+<div class="container">
 
-<!-- Main Content -->
-<div class="container-lg py-5">
-    <!-- Mission Section -->
-    <div class="row align-items-center mb-5 pb-5 border-bottom">
-        <div class="col-lg-6 mb-4 mb-lg-0">
-            <img src="https://via.placeholder.com/400x300?text=Our+Mission" alt="Our Mission" class="img-fluid rounded">
-        </div>
-        <div class="col-lg-6">
-            <h2 class="section-title mb-4">
-                <i class="fas fa-bullseye text-primary"></i> Our Mission
-            </h2>
-            <p class="lead">We build modern, scalable web applications using the latest Django framework and cutting-edge technologies like ASGI servers.</p>
-            <p>Our commitment is to deliver high-quality solutions that empower businesses to succeed in the digital landscape.</p>
-        </div>
-    </div>
+    <h1>About This Project</h1>
 
-    <!-- Technology Stack -->
-    <div class="mb-5">
-        <h2 class="section-title mb-4">
-            <i class="fas fa-stack text-primary"></i> Technology Stack
-        </h2>
-        <div class="row">
-            <div class="col-md-6 col-lg-3 mb-4">
-                <div class="card feature-card h-100">
-                    <div class="card-body text-center">
-                        <div class="feature-icon text-primary mb-3">
-                            <i class="fab fa-python"></i>
-                        </div>
-                        <h5 class="card-title">Backend</h5>
-                        <p class="card-text"><strong>Django 6.0</strong></p>
-                        <p class="text-muted small">High-level Python web framework with batteries included</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3 mb-4">
-                <div class="card feature-card h-100">
-                    <div class="card-body text-center">
-                        <div class="feature-icon text-success mb-3">
-                            <i class="fas fa-server"></i>
-                        </div>
-                        <h5 class="card-title">Server</h5>
-                        <p class="card-text"><strong>Uvicorn</strong></p>
-                        <p class="text-muted small">Lightning-fast ASGI server implementation</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3 mb-4">
-                <div class="card feature-card h-100">
-                    <div class="card-body text-center">
-                        <div class="feature-icon text-info mb-3">
-                            <i class="fas fa-database"></i>
-                        </div>
-                        <h5 class="card-title">Database</h5>
-                        <p class="card-text"><strong>SQLite / PostgreSQL</strong></p>
-                        <p class="text-muted small">Development and production ready databases</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3 mb-4">
-                <div class="card feature-card h-100">
-                    <div class="card-body text-center">
-                        <div class="feature-icon text-warning mb-3">
-                            <i class="fab fa-bootstrap"></i>
-                        </div>
-                        <h5 class="card-title">Frontend</h5>
-                        <p class="card-text"><strong>Bootstrap 5</strong></p>
-                        <p class="text-muted small">Responsive and modern UI framework</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <p>
+        This Django Application Security (AppSec) project demonstrates
+        secure web application development using Python, Django, Docker,
+        and cloud deployment technologies.
+    </p>
 
-    <!-- Key Features -->
-    <div class="mb-5">
-        <h2 class="section-title mb-4">
-            <i class="fas fa-star text-primary"></i> Key Features
-        </h2>
-        <div class="row">
-            <div class="col-md-6 mb-4">
-                <div class="p-4 border-start border-primary border-4 bg-light rounded">
-                    <h5 class="mb-2">
-                        <i class="fas fa-bolt text-warning"></i> Performance
-                    </h5>
-                    <p>ASGI support enables async operations and better concurrent handling for improved performance.</p>
-                </div>
-            </div>
-            <div class="col-md-6 mb-4">
-                <div class="p-4 border-start border-primary border-4 bg-light rounded">
-                    <h5 class="mb-2">
-                        <i class="fas fa-shield-alt text-danger"></i> Security
-                    </h5>
-                    <p>Built-in Django security features and industry best practices to protect your data.</p>
-                </div>
-            </div>
-            <div class="col-md-6 mb-4">
-                <div class="p-4 border-start border-primary border-4 bg-light rounded">
-                    <h5 class="mb-2">
-                        <i class="fas fa-mobile-alt text-info"></i> Responsive
-                    </h5>
-                    <p>Mobile-first design that works flawlessly on all devices and screen sizes.</p>
-                </div>
-            </div>
-            <div class="col-md-6 mb-4">
-                <div class="p-4 border-start border-primary border-4 bg-light rounded">
-                    <h5 class="mb-2">
-                        <i class="fas fa-cubes text-success"></i> Modular
-                    </h5>
-                    <p>Clean architecture with reusable components for easy maintenance and scaling.</p>
-                </div>
-            </div>
-        </div>
-    </div>
+    <h2>Project Goals</h2>
 
-    <!-- Stats Section -->
-    <div class="row text-center mb-5 pb-5 border-bottom">
-        <div class="col-md-4 mb-4">
-            <h3 class="display-5 fw-bold text-primary">
-                <i class="fas fa-code"></i> 100%
-            </h3>
-            <p class="lead">Open Source</p>
-        </div>
-        <div class="col-md-4 mb-4">
-            <h3 class="display-5 fw-bold text-success">
-                <i class="fas fa-users"></i> Community
-            </h3>
-            <p class="lead">Driven</p>
-        </div>
-        <div class="col-md-4 mb-4">
-            <h3 class="display-5 fw-bold text-info">
-                <i class="fas fa-star"></i> Best
-            </h3>
-            <p class="lead">Practices</p>
-        </div>
-    </div>
+    <ul>
+        <li>Demonstrate secure coding practices</li>
+        <li>Deploy Django applications using Docker</li>
+        <li>Implement HTTPS security controls</li>
+        <li>Protect against common web vulnerabilities</li>
+        <li>Showcase application security concepts</li>
+    </ul>
 
-    <!-- Next Steps -->
-    <div class="bg-light rounded-3 p-5 text-center">
-        <h2 class="mb-3">Next Steps</h2>
-        <p class="lead mb-4">Ready to explore more?</p>
-        <a href="{% url 'my_django_app:services' %}" class="btn btn-primary btn-lg me-2">
-            <i class="fas fa-cogs"></i> View Services
-        </a>
-        <a href="{% url 'my_django_app:contact' %}" class="btn btn-outline-primary btn-lg">
-            <i class="fas fa-envelope"></i> Contact Us
-        </a>
-    </div>
-</div>
-{% endblock %}
-        <p>Ready to explore more? Check out our services or get in touch!</p>
-        <p>
-            <a href="{% url 'my_django_app:services' %}" class="btn">Our Services</a>
-            <a href="{% url 'my_django_app:contact' %}" class="btn">Contact Us</a>
-        </p>
-    </div>
+    <h2>Technologies Used</h2>
+
+    <ul>
+        <li>Python</li>
+        <li>Django</li>
+        <li>Docker</li>
+        <li>Render</li>
+        <li>Git & GitHub</li>
+    </ul>
+
 </div>
 {% endblock %}
