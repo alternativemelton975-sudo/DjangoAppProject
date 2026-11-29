@@ -1,35 +1,33 @@
+from django.shortcuts import render
 from django.contrib.auth.models import User
-from django.http import JsonResponse, HttpResponse
+from django.http import JsonResponse
 
 
 def home(request):
-    return HttpResponse("""
-    <h1>My Django Security Demo</h1>
-    <p>Welcome to the home page.</p>
-    """)
+    return render(request, "home.html")
 
 
 def about(request):
-    return HttpResponse("About Page")
+    return render(request, "about.html")
 
 
 def services(request):
-    return HttpResponse("Services Page")
+    return render(request, "services.html")
 
 
 def contact(request):
-    return HttpResponse("Contact Page")
+    return render(request, "contact.html")
 
 
 def search_users(request):
-    username = request.GET.get('q', '')
+    username = request.GET.get("q", "")
 
     users = User.objects.filter(
         username=username
     ).values(
-        'id',
-        'username',
-        'email'
+        "id",
+        "username",
+        "email"
     )
 
     return JsonResponse(list(users), safe=False)
