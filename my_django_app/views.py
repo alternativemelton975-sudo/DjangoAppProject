@@ -4,19 +4,19 @@ from django.http import JsonResponse
 
 
 def home(request):
-    return render(request, "my_django_app/home.html")
+    return render(request, "my_django_app/templates/home.html")
 
 
 def about(request):
-    return render(request, "my_django_app/about.html")
+    return render(request, "my_django_app/templates/about.html")
 
 
 def services(request):
-    return render(request, "my_django_app/services.html")
+    return render(request, "my_django_app/templates/services.html")
 
 
 def contact(request):
-    return render(request, "my_django_app/contact.html")
+    return render(request, "my_django_app/templates/contact.html")
 
 
 def search_users(request):
