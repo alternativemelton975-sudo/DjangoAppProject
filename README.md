@@ -1,1 +1,1 @@
-AVAILABLE ON DOCKER https://hub.docker.com/r/thecorvidwarrior/django-app
+https://djangoappproject-7drj.onrender.com/
